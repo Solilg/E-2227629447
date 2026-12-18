@@ -4,475 +4,364 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Resorte · Pulpería de campo desde 1912 · Lozano, Gral. Las Heras</title>
-<meta name="description" content="Pulpería El Resorte, desde 1912 en el paraje Lozano, General Las Heras. Comidas caseras y regionales, picadas, empanadas fritas y vermú en un almacén de campo tipo museo.">
-<meta name="theme-color" content="#1f3b31">
+<meta name="description" content="Pulpería El Resorte, desde 1912 en el paraje Lozano, General Las Heras. Comidas regionales y caseras, picadas, empanadas fritas y vermú en un almacén de campo con historia.">
+<meta name="theme-color" content="#f1e9d8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lora:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 :root{
-  --verde:#1f3b31;
-  --verde-2:#2c5244;
-  --bordo:#7c2f35;
-  --bordo-2:#9a3d42;
-  --ocre:#c9962f;
-  --papel:#f4ecdc;
-  --papel-2:#eadfc8;
-  --tinta:#2a1e16;
-  --tinta-2:#5a4636;
-  --cardo:#7d5a8c;
-  --radio:14px;
+  --cal:#f1e9d8;        /* pared encalada */
+  --cal-2:#e6dbc3;
+  --papel:#fbf6ea;
+  --almagre:#8a3a30;    /* rojo de la fachada */
+  --almagre-2:#a8493c;
+  --verde:#24483a;      /* puertas y mostrador */
+  --verde-2:#2f5b4a;
+  --chapa:#22397a;      /* cartel enlozado */
+  --paja:#c79a3e;       /* pastizal */
+  --tinta:#2b2019;
+  --tinta-2:#5e4b3c;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:"Lora",Georgia,serif;
-  color:var(--tinta);
-  background:var(--papel);
-  line-height:1.6;
-  font-size:17px;
-  -webkit-font-smoothing:antialiased;
-  padding-bottom:84px;
+  font-family:"Lora",Georgia,serif;color:var(--tinta);background:var(--cal);
+  line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;padding-bottom:76px;
 }
-body::before{ /* grano de papel */
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.06;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1}
-.sello{font-family:"Special Elite",monospace;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-section{padding:72px 0;position:relative}
-.titulo{text-align:center;margin-bottom:36px}
-.titulo .sello{color:var(--bordo);display:block;margin-bottom:10px}
-.titulo h2{font-size:clamp(2rem,7vw,3rem);font-weight:900}
-.titulo p{max-width:560px;margin:14px auto 0;color:var(--tinta-2)}
-.filete{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto 0;color:var(--ocre)}
-.filete::before,.filete::after{content:"";height:1px;width:60px;background:currentColor}
+h1,h2{font-family:"Abril Fatface",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:.005em}
+h3{font-family:"Lora",serif;font-weight:600}
+.wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+section{padding:68px 0;position:relative}
+.maquina{font-family:"Special Elite",monospace;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem}
+.mano{font-family:"Caveat",cursive;font-weight:700}
+.subrayado{position:relative;display:inline-block}
+.subrayado svg{position:absolute;left:-2%;bottom:-.28em;width:104%;height:.4em;overflow:visible}
+.subrayado path{fill:none;stroke:var(--paja);stroke-width:3;stroke-linecap:round}
 
-/* ===== Header ===== */
-header{
-  position:fixed;top:0;left:0;right:0;z-index:50;
-  transition:background .3s, box-shadow .3s;
+/* ===== Encabezado ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(241,233,216,.96);backdrop-filter:blur(6px);border-bottom:1px solid rgba(43,32,25,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 45%;border:2px solid var(--almagre);background:#9a9894}
+.chapa{
+  display:inline-block;background:var(--chapa);color:#fff;font-family:"Lora",serif;font-weight:600;
+  font-size:.82rem;letter-spacing:.16em;padding:4px 10px;border-radius:3px;
+  box-shadow:inset 0 0 0 2px var(--chapa),inset 0 0 0 3.5px #fff;
 }
-header.solid{background:rgba(31,59,49,.97);box-shadow:0 2px 18px rgba(0,0,0,.25)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--papel)}
-.marca-emblema{
-  width:44px;height:44px;border-radius:50%;border:2px solid var(--ocre);
-  display:grid;place-items:center;font-family:"Playfair Display",serif;font-weight:900;
-  color:var(--ocre);font-size:1.35rem;background:rgba(0,0,0,.25);
-}
-.marca b{font-family:"Playfair Display",serif;font-size:1.3rem;display:block;line-height:1}
-.marca small{font-family:"Special Elite",monospace;font-size:.66rem;letter-spacing:.18em;color:var(--ocre)}
-.menu{display:none;gap:26px;list-style:none}
-.menu a{color:var(--papel);text-decoration:none;font-size:.95rem;opacity:.9}
-.menu a:hover{color:var(--ocre)}
-.btn-carrito-top{
-  position:relative;background:var(--ocre);color:var(--tinta);border:0;border-radius:999px;
-  padding:9px 14px;font:600 .9rem "Lora",serif;cursor:pointer;display:flex;align-items:center;gap:6px
-}
-.badge{background:var(--bordo);color:#fff;border-radius:999px;font-size:.72rem;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 5px}
-@media(min-width:900px){.menu{display:flex}}
+.marca small{display:block;font-family:"Special Elite",monospace;font-size:.62rem;letter-spacing:.14em;color:var(--tinta-2);margin-top:3px}
+.menu{display:none;gap:24px;list-style:none}
+.menu a{text-decoration:none;font-size:.95rem}
+.menu a:hover{color:var(--almagre)}
+.nav-wa{background:var(--verde);color:var(--cal);text-decoration:none;font-weight:600;font-size:.88rem;padding:9px 14px;border-radius:999px;white-space:nowrap}
+@media(min-width:920px){.menu{display:flex}}
 
-/* ===== Hero ===== */
-.hero{
-  min-height:100svh;padding:0;display:flex;align-items:flex-end;color:var(--papel);
-  background:linear-gradient(180deg,rgba(20,30,24,.55) 0%,rgba(20,30,24,.25) 35%,rgba(25,18,12,.88) 100%),
-             url("img/sol-resorte-lozano.jpeg") center 40%/cover no-repeat;
-}
-.hero .wrap{padding:120px 0 70px}
-.hero .sello{color:var(--ocre);display:inline-block;border:1px solid rgba(201,150,47,.6);padding:6px 12px;border-radius:4px;margin-bottom:18px;background:rgba(0,0,0,.25)}
-.hero h1{font-size:clamp(3.2rem,15vw,7rem);font-weight:900;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.5)}
-.hero h1 em{display:block;font-style:italic;font-weight:700;font-size:.38em;color:var(--ocre);letter-spacing:.02em;margin-bottom:4px}
-.hero p.frase{font-size:clamp(1.1rem,4.4vw,1.4rem);max-width:560px;margin:16px 0 28px;font-style:italic}
+/* ===== Portada ===== */
+.hero{padding:0;position:relative;min-height:calc(100svh - 64px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(30,20,14,.35) 60%,rgba(30,20,14,.82) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:0 0 48px}
+.hero .mano{font-size:clamp(1.6rem,6vw,2.2rem);color:#f6d98f;display:block;transform:rotate(-2deg);margin-bottom:2px}
+.hero h1{font-size:clamp(3.4rem,16vw,7.2rem);text-shadow:0 3px 24px rgba(0,0,0,.35)}
+.hero p{font-size:clamp(1.08rem,4.3vw,1.35rem);max-width:540px;margin:12px 0 26px}
 .botones{display:flex;flex-wrap:wrap;gap:12px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;
-  font:600 1rem "Lora",serif;padding:14px 22px;border-radius:999px;border:2px solid transparent;cursor:pointer;
-  transition:transform .15s, background .2s;
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:600 1rem "Lora",serif;padding:14px 22px;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .2s}
 .btn:active{transform:scale(.97)}
 .btn-wa{background:#25d366;color:#0b2e17}
-.btn-wa:hover{background:#2fe475}
-.btn-linea{border-color:var(--papel);color:var(--papel);background:transparent}
+.btn-wa:hover{background:#34e07a}
+.btn-linea{border-color:currentColor;background:transparent}
 .btn-linea:hover{background:rgba(255,255,255,.12)}
-.btn-bordo{background:var(--bordo);color:#fff}
-.btn-bordo:hover{background:var(--bordo-2)}
-.hero-datos{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:30px;font-size:.92rem;opacity:.92}
-.hero-datos span{display:flex;align-items:center;gap:6px}
-.estrellas{color:var(--ocre);letter-spacing:2px}
+.hero-pie{margin-top:26px;font-size:.92rem;opacity:.95}
+.hero-pie b{color:#f6d98f}
 
-/* ===== Cinta ===== */
-.cinta{background:var(--bordo);color:var(--papel);padding:14px 0;overflow:hidden;white-space:nowrap}
-.cinta-track{display:inline-flex;gap:38px;animation:cinta 38s linear infinite;font-family:"Special Elite",monospace;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
-.cinta-track span::after{content:"✦";margin-left:38px;color:var(--ocre)}
-@keyframes cinta{to{transform:translateX(-50%)}}
+/* ===== Quiénes somos ===== */
+.historia-grid{display:grid;gap:44px}
+.historia h2{font-size:clamp(2.1rem,8vw,3.2rem);margin:8px 0 22px;color:var(--almagre)}
+.historia p{margin-bottom:16px}
+.historia .primero::first-letter{font-family:"Abril Fatface",serif;float:left;font-size:4.1rem;line-height:.8;padding:8px 10px 0 0;color:var(--verde)}
+.nota-libro{font-size:.92rem;color:var(--tinta-2);font-style:italic;border-top:1px solid rgba(43,32,25,.2);padding-top:14px;margin-top:22px}
+.fotos-hist{position:relative;padding-bottom:40px}
+.fotos-hist .grande{width:88%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;box-shadow:0 16px 36px rgba(43,32,25,.28)}
+.polaroid{position:absolute;right:0;bottom:0;width:50%;background:#fffdf7;padding:9px 9px 6px;box-shadow:0 12px 26px rgba(43,32,25,.3);transform:rotate(4deg)}
+.polaroid img{aspect-ratio:1;object-fit:cover;object-position:center 48%}
+.polaroid figcaption{font-family:"Caveat",cursive;font-size:1.35rem;text-align:center;line-height:1.3;color:var(--tinta)}
+.cinta-adh{position:absolute;width:90px;height:26px;background:rgba(232,217,170,.75);top:-12px;left:50%;transform:translateX(-50%) rotate(-5deg)}
+.sello1912{position:absolute;top:-18px;right:4%;width:104px;height:104px;border-radius:50%;border:2.5px solid var(--almagre);color:var(--almagre);display:grid;place-items:center;text-align:center;transform:rotate(-12deg);background:rgba(241,233,216,.9);font-family:"Special Elite",monospace;font-size:.62rem;letter-spacing:.1em;line-height:1.2}
+.sello1912 b{display:block;font-family:"Abril Fatface",serif;font-size:1.7rem;letter-spacing:0;font-weight:400}
+@media(min-width:900px){.historia-grid{grid-template-columns:1.05fr 1fr;align-items:center;gap:70px}}
 
-/* ===== Historia ===== */
-.historia{background:var(--papel)}
-.historia-grid{display:grid;gap:36px}
-.historia-texto p{margin-bottom:16px}
-.historia-texto .capital::first-letter{
-  font-family:"Playfair Display",serif;font-weight:900;float:left;font-size:4.2rem;line-height:.85;
-  padding:6px 10px 0 0;color:var(--bordo)
+/* ===== Un día de campo (libreta) ===== */
+.dia{background:var(--verde);color:var(--cal);overflow:hidden}
+.dia h2{font-size:clamp(2.1rem,8vw,3.2rem);margin:6px 0 28px}
+.dia .maquina{color:var(--paja)}
+.dia-grid{display:grid;gap:36px;align-items:start}
+.foto-camino{position:relative;transform:rotate(-1.5deg)}
+.foto-camino img{border:10px solid #fffdf7;border-bottom-width:46px;box-shadow:0 18px 40px rgba(0,0,0,.35);aspect-ratio:1;object-fit:cover;width:100%}
+.foto-camino span{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:"Caveat",cursive;font-size:1.4rem;color:var(--tinta)}
+.libreta{
+  background:var(--papel);color:var(--tinta);padding:26px 22px 26px 46px;position:relative;
+  box-shadow:0 18px 40px rgba(0,0,0,.3);transform:rotate(.8deg);
+  background-image:linear-gradient(90deg,transparent 33px,rgba(168,73,60,.55) 33px,rgba(168,73,60,.55) 35px,transparent 35px),
+                   repeating-linear-gradient(180deg,transparent 0,transparent 33px,rgba(34,57,122,.16) 33px,rgba(34,57,122,.16) 34px);
+  background-position:0 0,0 14px;
 }
-.anio{
-  display:flex;align-items:center;gap:16px;margin:26px 0;padding:18px 20px;
-  border:1px dashed var(--tinta-2);border-radius:var(--radio);background:var(--papel-2)
-}
-.anio b{font-family:"Playfair Display",serif;font-size:2.6rem;color:var(--bordo);line-height:1}
-.anio span{font-size:.95rem;color:var(--tinta-2)}
-.historia-fotos{position:relative;min-height:420px}
-.historia-fotos .f1{width:82%;border-radius:var(--radio);box-shadow:0 18px 40px rgba(42,30,22,.3);aspect-ratio:4/5;object-fit:cover}
-.duenos{
-  position:absolute;right:0;bottom:-10px;width:52%;background:#fff;padding:10px 10px 14px;
-  box-shadow:0 14px 30px rgba(42,30,22,.35);transform:rotate(3deg);
-}
-.duenos img{aspect-ratio:1;object-fit:cover;object-position:center 45%}
-.duenos figcaption{font-family:"Special Elite",monospace;font-size:.78rem;text-align:center;margin-top:8px;color:var(--tinta-2)}
-@media(min-width:900px){
-  .historia-grid{grid-template-columns:1.1fr 1fr;align-items:center;gap:60px}
-}
-
-/* ===== Detalles (íconos) ===== */
-.detalles{background:var(--verde);color:var(--papel);overflow:hidden}
-.detalles .titulo h2{color:var(--papel)}
-.detalles .titulo .sello{color:var(--ocre)}
-.detalles .titulo p{color:rgba(244,236,220,.8)}
-.iconos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.icono{
-  border:1px solid rgba(201,150,47,.35);border-radius:var(--radio);padding:22px 16px;text-align:center;
-  background:rgba(255,255,255,.03)
-}
-.icono svg{width:46px;height:46px;margin:0 auto 10px;stroke:var(--ocre);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.icono h3{font-size:1.1rem;margin-bottom:4px}
-.icono p{font-size:.9rem;opacity:.8;line-height:1.45}
-@media(min-width:760px){.iconos{grid-template-columns:repeat(4,1fr)}}
-.pastizal{position:absolute;left:0;right:0;bottom:-2px;height:70px;opacity:.5;pointer-events:none}
+.libreta::before{content:"";position:absolute;top:-14px;left:40%;width:100px;height:28px;background:rgba(232,217,170,.8);transform:rotate(3deg)}
+.libreta h3{font-family:"Caveat",cursive;font-size:1.9rem;color:var(--almagre);line-height:1.1;margin-bottom:6px}
+.libreta ol{list-style:none}
+.libreta li{font-family:"Caveat",cursive;font-size:1.45rem;line-height:34px;font-weight:500}
+.libreta li b{color:var(--chapa);font-weight:700;margin-right:4px}
+.libreta .firma{text-align:right;font-family:"Caveat",cursive;font-size:1.3rem;color:var(--tinta-2);margin-top:8px}
+@media(min-width:880px){.dia-grid{grid-template-columns:.9fr 1.1fr;gap:56px}.libreta{padding:34px 34px 30px 58px;background-image:linear-gradient(90deg,transparent 43px,rgba(168,73,60,.55) 43px,rgba(168,73,60,.55) 45px,transparent 45px),repeating-linear-gradient(180deg,transparent 0,transparent 33px,rgba(34,57,122,.16) 33px,rgba(34,57,122,.16) 34px)}}
+.pasto{display:block;width:100%;height:60px;margin-top:40px}
+.pasto path{fill:none;stroke:var(--paja);stroke-width:1.6;stroke-linecap:round;opacity:.65}
 
 /* ===== Carta ===== */
-.carta{background:var(--papel-2)}
-.pizarra{
-  background:#24302a;color:#efe6d2;border-radius:6px;padding:34px 22px;position:relative;
-  border:12px solid #6b4a2f;box-shadow:inset 0 0 60px rgba(0,0,0,.5),0 20px 40px rgba(42,30,22,.3);
-  max-width:860px;margin:0 auto;
+.carta{background:var(--cal-2)}
+.carta-papel{
+  max-width:820px;margin:0 auto;background:var(--papel);padding:40px 24px 34px;position:relative;
+  box-shadow:0 14px 34px rgba(43,32,25,.18);outline:1.5px solid var(--almagre);outline-offset:-12px;
 }
-.pizarra h3{font-size:1.5rem;color:var(--ocre);text-align:center;margin:26px 0 12px;font-style:italic}
-.pizarra h3:first-of-type{margin-top:0}
-.plato{display:flex;align-items:baseline;gap:8px;padding:7px 0;font-size:1.02rem}
-.plato span:first-child{white-space:nowrap}
-.plato .puntos{flex:1;border-bottom:2px dotted rgba(239,230,210,.35);transform:translateY(-4px);min-width:20px}
-.plato small{font-family:"Special Elite",monospace;font-size:.75rem;opacity:.75;white-space:nowrap}
-.plato-desc{font-size:.86rem;opacity:.7;font-style:italic;margin:-4px 0 6px}
-.carta-cols{display:grid;gap:0 40px}
-@media(min-width:760px){.carta-cols{grid-template-columns:1fr 1fr}.pizarra{padding:44px 48px}}
-.efectivo{
-  display:flex;align-items:center;justify-content:center;gap:10px;margin:26px auto 0;
-  font-family:"Special Elite",monospace;font-size:.85rem;letter-spacing:.08em;color:var(--ocre);text-align:center
-}
-
-/* ===== Tienda ===== */
-.tienda{background:var(--papel)}
-.productos{display:grid;gap:20px}
-@media(min-width:620px){.productos{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.productos{grid-template-columns:repeat(4,1fr)}}
-.prod{background:#fffaf0;border-radius:var(--radio);overflow:hidden;box-shadow:0 8px 24px rgba(42,30,22,.12);display:flex;flex-direction:column;border:1px solid #e4d6bb}
-.prod img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.prod-cuerpo{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
-.prod .cat{font-family:"Special Elite",monospace;font-size:.7rem;letter-spacing:.14em;color:var(--bordo);text-transform:uppercase}
-.prod h3{font-size:1.35rem;margin:4px 0 6px}
-.prod p{font-size:.92rem;color:var(--tinta-2);flex:1}
-.prod .precio{font-family:"Playfair Display",serif;font-weight:900;font-size:1.35rem;color:var(--verde);margin:10px 0 12px}
-.prod .precio.consultar{font-family:"Lora",serif;font-weight:600;font-size:1rem;color:var(--tinta-2);font-style:italic}
-.cant{display:flex;align-items:center;gap:8px}
-.cant button{width:40px;height:40px;border-radius:50%;border:2px solid var(--verde);background:transparent;color:var(--verde);font-size:1.3rem;cursor:pointer;line-height:1}
-.cant output{min-width:26px;text-align:center;font-weight:600}
-.cant .agregar{flex:1;width:auto;border-radius:999px;background:var(--verde);color:var(--papel);font:600 .95rem "Lora",serif;height:42px}
-.cant .agregar:hover{background:var(--verde-2)}
-.nota-tienda{text-align:center;margin-top:26px;font-size:.92rem;color:var(--tinta-2)}
+.carta-papel::after{content:"";position:absolute;inset:17px;border:1px solid rgba(138,58,48,.45);pointer-events:none}
+.carta-cab{text-align:center;margin-bottom:26px}
+.carta-cab .maquina{color:var(--tinta-2)}
+.carta-cab h2{font-size:clamp(2.3rem,9vw,3.4rem);color:var(--almagre);margin:6px 0 4px}
+.carta-cab .mano{font-size:1.5rem;color:var(--verde);font-weight:500}
+.orla{display:block;width:150px;margin:10px auto 0;color:var(--almagre)}
+.carta-cols{display:grid;gap:8px 48px}
+@media(min-width:760px){.carta-cols{grid-template-columns:1fr 1fr}.carta-papel{padding:54px 56px 44px}}
+.rubro{font-family:"Special Elite",monospace;text-transform:uppercase;letter-spacing:.18em;font-size:.85rem;color:var(--verde);border-bottom:1px dashed rgba(43,32,25,.35);padding-bottom:6px;margin:22px 0 10px}
+.plato{margin-bottom:12px}
+.plato b{display:block;font-weight:600;font-size:1.05rem}
+.plato span{display:block;font-size:.92rem;color:var(--tinta-2);font-style:italic;line-height:1.45}
+.carta-pie{text-align:center;margin-top:30px;font-size:.95rem}
+.carta-pie .efectivo{display:inline-block;font-family:"Special Elite",monospace;letter-spacing:.08em;color:var(--almagre);border:1.5px solid var(--almagre);padding:6px 14px;transform:rotate(-2deg);margin-bottom:10px}
+.carta-pie p{color:var(--tinta-2)}
 
 /* ===== Galería ===== */
-.galeria{background:var(--tinta);color:var(--papel)}
-.galeria .titulo h2{color:var(--papel)}
-.galeria .titulo .sello{color:var(--ocre)}
-.galeria .titulo p{color:rgba(244,236,220,.75)}
+.galeria{background:var(--cal)}
+.cab-sec{margin-bottom:30px}
+.cab-sec .maquina{color:var(--almagre)}
+.cab-sec h2{font-size:clamp(2.1rem,8vw,3.2rem);margin-top:6px}
+.cab-sec p{max-width:520px;margin-top:10px;color:var(--tinta-2)}
 .grilla{columns:2;column-gap:10px}
-.grilla button{display:block;width:100%;margin-bottom:10px;border:0;padding:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;break-inside:avoid}
-.grilla img{width:100%;transition:transform .5s}
-.grilla button:hover img{transform:scale(1.04)}
+.grilla button{display:block;width:100%;margin-bottom:10px;border:0;padding:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:3px;break-inside:avoid}
+.grilla img{width:100%;transition:transform .6s}
+.grilla button:hover img{transform:scale(1.03)}
 @media(min-width:900px){.grilla{columns:3;column-gap:14px}.grilla button{margin-bottom:14px}}
-.lightbox{position:fixed;inset:0;background:rgba(10,8,6,.94);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.lightbox{position:fixed;inset:0;background:rgba(15,11,8,.94);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
 .lightbox.abierto{display:flex}
-.lightbox img{max-height:88vh;max-width:100%;border-radius:8px}
-.lightbox button{position:absolute;top:14px;right:16px;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer}
+.lightbox img{max-height:88vh;max-width:100%}
+.lightbox button{position:absolute;top:12px;right:16px;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer}
 
 /* ===== Opiniones ===== */
-.opiniones{background:var(--papel-2)}
-.resenas{display:grid;gap:16px}
-@media(min-width:760px){.resenas{grid-template-columns:repeat(3,1fr)}}
-.resena{background:var(--papel);border-left:4px solid var(--ocre);padding:22px 20px;border-radius:0 var(--radio) var(--radio) 0}
-.resena p{font-style:italic;margin:8px 0 10px}
-.resena cite{font-family:"Special Elite",monospace;font-style:normal;font-size:.78rem;color:var(--tinta-2)}
-.puntaje{text-align:center;margin-top:24px;font-size:1rem}
-.puntaje b{font-family:"Playfair Display",serif;font-size:1.6rem;color:var(--bordo)}
+.opiniones{background:var(--almagre);color:var(--cal)}
+.opiniones .cab-sec .maquina{color:#f6d98f}
+.opiniones .cab-sec p{color:rgba(241,233,216,.85)}
+.resenas{display:grid;gap:18px}
+@media(min-width:760px){.resenas{grid-template-columns:1fr 1fr}}
+.resena{background:var(--papel);color:var(--tinta);padding:22px 22px 18px;position:relative}
+.resena:nth-child(odd){transform:rotate(-.6deg)}
+.resena:nth-child(even){transform:rotate(.7deg)}
+.resena p{font-style:italic}
+.resena cite{display:block;margin-top:10px;font-family:"Caveat",cursive;font-style:normal;font-size:1.3rem;color:var(--almagre)}
+.estrellas{color:var(--paja);letter-spacing:2px;font-size:.95rem}
+.puntaje{margin-top:28px;font-size:1rem}
+.puntaje b{font-family:"Abril Fatface",serif;font-weight:400;font-size:1.8rem;color:#f6d98f;margin-right:6px}
 
 /* ===== Cómo llegar ===== */
-.llegar{background:var(--bordo);color:var(--papel);overflow:hidden}
-.llegar .titulo h2{color:var(--papel)}
-.llegar .titulo .sello{color:var(--ocre)}
-.llegar .titulo p{color:rgba(244,236,220,.85)}
-.llegar-grid{display:grid;gap:20px}
+.llegar-grid{display:grid;gap:22px}
 @media(min-width:860px){.llegar-grid{grid-template-columns:1fr 1fr}}
-.tarjeta{background:rgba(0,0,0,.18);border:1px solid rgba(244,236,220,.2);border-radius:var(--radio);padding:24px}
-.tarjeta h3{font-size:1.35rem;margin-bottom:8px;display:flex;align-items:center;gap:10px}
-.tarjeta h3 svg{width:30px;height:30px;stroke:var(--ocre);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.tarjeta p{font-size:.98rem;opacity:.92}
-.tarjeta ul{list-style:none;margin-top:10px}
-.tarjeta li{padding:6px 0;border-bottom:1px dashed rgba(244,236,220,.25);font-size:.95rem}
-.mapa{border-radius:var(--radio);overflow:hidden;border:4px solid rgba(244,236,220,.25);margin-top:20px}
-.mapa iframe{width:100%;height:300px;border:0;display:block;filter:sepia(.25)}
+.boleto{background:var(--papel);border:1.5px dashed rgba(43,32,25,.4);padding:24px 22px;position:relative}
+.boleto h3{font-family:"Abril Fatface",serif;font-weight:400;font-size:1.6rem;color:var(--verde);margin-bottom:8px}
+.boleto .maquina{color:var(--almagre);display:block;margin-bottom:6px}
+.boleto p{margin-bottom:10px}
+.boleto ul{list-style:none;margin-top:6px}
+.boleto li{padding:7px 0 7px 22px;border-top:1px dotted rgba(43,32,25,.3);position:relative;font-size:.96rem}
+.boleto li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;border:1.5px solid var(--almagre);border-radius:50%}
+.mapa{margin-top:22px;border:8px solid var(--papel);box-shadow:0 10px 26px rgba(43,32,25,.15)}
+.mapa iframe{width:100%;height:300px;border:0;display:block;filter:sepia(.2) saturate(.9)}
 
 /* ===== Contacto ===== */
-.contacto{background:var(--papel);text-align:center}
+.contacto{background:var(--verde);color:var(--cal);text-align:center}
+.contacto h2{font-size:clamp(2.2rem,8.5vw,3.4rem);margin:6px 0 12px}
+.contacto .maquina{color:var(--paja)}
+.contacto > .wrap > p{max-width:500px;margin:0 auto 28px;opacity:.9}
 .contacto .grande{font-size:1.15rem;padding:18px 30px;width:100%;max-width:420px}
-.contacto-datos{margin-top:30px;display:grid;gap:12px;max-width:520px;margin-inline:auto}
-.contacto-datos div{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--papel-2);padding:14px 16px;border-radius:12px}
-.contacto-datos svg{width:24px;height:24px;flex:none;stroke:var(--bordo);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.datos{margin:34px auto 0;max-width:520px;text-align:left;border-top:1px solid rgba(241,233,216,.25)}
+.datos div{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px solid rgba(241,233,216,.25);font-size:.96rem}
+.datos span:first-child{font-family:"Special Elite",monospace;letter-spacing:.08em;text-transform:uppercase;font-size:.76rem;color:var(--paja);padding-top:3px;flex:none}
+.datos span:last-child{text-align:right}
 
-footer{background:var(--verde);color:rgba(244,236,220,.85);text-align:center;padding:40px 0 30px}
-footer .marca{justify-content:center;margin-bottom:12px}
+footer{background:#1b362c;color:rgba(241,233,216,.8);text-align:center;padding:36px 0 30px}
+footer .marca{justify-content:center;margin-bottom:12px;color:var(--cal)}
+footer .marca small{color:rgba(241,233,216,.6)}
 footer p{font-size:.9rem}
-footer .credito{font-size:.72rem;opacity:.6;margin-top:18px}
+footer .credito{font-size:.72rem;opacity:.6;margin-top:16px}
 
-/* ===== Barra fija móvil ===== */
-.barra{
-  position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-  background:rgba(31,59,49,.97);box-shadow:0 -6px 20px rgba(0,0,0,.2)
-}
-.barra .btn{flex:1;padding:13px 10px;font-size:.95rem}
-.barra .btn-carrito{background:var(--ocre);color:var(--tinta)}
-@media(min-width:900px){.barra{left:auto;right:20px;bottom:20px;border-radius:999px;padding:8px}.barra .btn{flex:none;padding:12px 20px}body{padding-bottom:0}}
+/* ===== Botón fijo celular ===== */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(241,233,216,.96);border-top:1px solid rgba(43,32,25,.12)}
+.barra .btn{width:100%;padding:13px}
+@media(min-width:900px){body{padding-bottom:0}.barra{left:auto;right:22px;bottom:22px;background:none;border:0;padding:0}.barra .btn{width:auto;box-shadow:0 8px 24px rgba(0,0,0,.25)}}
 
-/* ===== Carrito ===== */
-.velo{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:150;opacity:0;pointer-events:none;transition:opacity .25s}
-.velo.abierto{opacity:1;pointer-events:auto}
-.panel{
-  position:fixed;z-index:160;left:0;right:0;bottom:0;max-height:88vh;background:var(--papel);
-  border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .3s ease;display:flex;flex-direction:column
-}
-.panel.abierto{transform:none}
-@media(min-width:760px){.panel{left:auto;top:0;width:420px;max-height:none;border-radius:0;transform:translateX(105%)}}
-.panel-cab{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--papel-2)}
-.panel-cab h3{font-size:1.5rem}
-.panel-cab button{background:none;border:0;font-size:2rem;cursor:pointer;color:var(--tinta);line-height:1}
-.panel-items{overflow:auto;padding:10px 20px;flex:1}
-.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed #d8c8a8}
-.item img{width:58px;height:58px;border-radius:10px;object-fit:cover}
-.item-info{flex:1}
-.item-info b{display:block;font-family:"Playfair Display",serif;font-size:1.05rem}
-.item-info small{color:var(--tinta-2)}
-.item .cant button{width:32px;height:32px;font-size:1.1rem}
-.vacio{text-align:center;padding:40px 10px;color:var(--tinta-2);font-style:italic}
-.panel-pie{padding:16px 20px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--papel-2);background:var(--papel-2)}
-.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.total b{font-family:"Playfair Display",serif;font-size:1.5rem;color:var(--verde)}
-.aviso{font-size:.8rem;color:var(--tinta-2);margin-bottom:10px}
-.panel-pie input,.panel-pie textarea{width:100%;padding:11px 12px;border:1px solid #cdbb98;border-radius:10px;font:1rem "Lora",serif;background:#fffaf0;margin-bottom:8px}
-.panel-pie textarea{resize:none;height:56px}
-.panel-pie .btn{width:100%}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--tinta);color:var(--papel);padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;transition:.25s;z-index:170;pointer-events:none;white-space:nowrap}
-.toast.ver{opacity:1;transform:translateX(-50%)}
-
-.revelar{opacity:0;transform:translateY(24px);transition:opacity .8s, transform .8s}
+.revelar{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
 .revelar.visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.revelar{opacity:1;transform:none}.cinta-track{animation:none}}
+@media (prefers-reduced-motion:reduce){.revelar{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<!-- ============ ENCABEZADO ============ -->
-<header id="cabecera">
+<header>
   <div class="wrap nav">
     <a href="#inicio" class="marca" aria-label="El Resorte, inicio">
-      <span class="marca-emblema">R</span>
-      <span><b>El Resorte</b><small>Pulpería · 1912</small></span>
+      <img src="img/sol-resorte-4.png" alt="Logo de El Resorte: pava antigua con mates">
+      <span><span class="chapa">EL RESORTE</span><small>Pulpería · Lozano · 1912</small></span>
     </a>
     <ul class="menu">
       <li><a href="#historia">Historia</a></li>
       <li><a href="#carta">La carta</a></li>
-      <li><a href="#pedidos">Pedidos</a></li>
-      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#galeria">Fotos</a></li>
       <li><a href="#llegar">Cómo llegar</a></li>
+      <li><a href="#contacto">Contacto</a></li>
     </ul>
-    <button class="btn-carrito-top" onclick="abrirCarrito()" aria-label="Ver pedido">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-      Pedido <span class="badge" data-contador>0</span>
-    </button>
+    <a class="nav-wa" href="https://wa.me/5492227629447" target="_blank" rel="noopener">Escribinos</a>
   </div>
 </header>
 
 <!-- ============ PORTADA ============ -->
 <section class="hero" id="inicio">
+  <img src="img/sol-resorte-4.jpeg" alt="Fachada roja de la pulpería El Resorte con mesitas en la vereda y pizarrón de picadas, empanadas y pastas">
   <div class="wrap">
-    <span class="sello">Lozano · Gral. Las Heras · Desde 1912</span>
-    <h1><em>Pulpería</em>El Resorte</h1>
-    <p class="frase">Comidas caseras con sabor a campo, en una esquina centenaria que te lleva de viaje al pasado.</p>
+    <span class="mano">pulpería de campo, desde 1912</span>
+    <h1>El Resorte</h1>
+    <p>Comidas caseras con sabor a campo, en una esquina centenaria de Lozano que te lleva de viaje al pasado.</p>
     <div class="botones">
-      <a class="btn btn-wa" href="https://wa.me/5492227629447?text=%C2%A1Hola!%20Quiero%20hacer%20una%20consulta%20sobre%20El%20Resorte" target="_blank" rel="noopener">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+      <a class="btn btn-wa" href="https://wa.me/5492227629447?text=%C2%A1Hola!%20Quiero%20consultar%20por%20El%20Resorte" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
         Escribinos
       </a>
       <a class="btn btn-linea" href="#carta">Ver la carta</a>
     </div>
-    <div class="hero-datos">
-      <span><span class="estrellas">★★★★★</span> 4,6 en Google (42 opiniones)</span>
-      <span>🚂 Se llega en tren</span>
-      <span>💵 Solo efectivo</span>
-    </div>
+    <p class="hero-pie"><b>★ 4,6</b> en Google · 42 opiniones &nbsp;·&nbsp; Solo efectivo</p>
   </div>
 </section>
-
-<div class="cinta" aria-hidden="true">
-  <div class="cinta-track">
-    <span>Picadas</span><span>Empanadas fritas</span><span>Vermú con soda</span><span>Ravioles caseros</span><span>Milanesa con fritas</span><span>Flan con crema</span><span>Día de campo</span><span>Desde 1912</span>
-    <span>Picadas</span><span>Empanadas fritas</span><span>Vermú con soda</span><span>Ravioles caseros</span><span>Milanesa con fritas</span><span>Flan con crema</span><span>Día de campo</span><span>Desde 1912</span>
-  </div>
-</div>
 
 <!-- ============ QUIÉNES SOMOS ============ -->
 <section class="historia" id="historia">
   <div class="wrap historia-grid">
-    <div class="historia-texto revelar">
-      <span class="sello" style="color:var(--bordo)">Quiénes somos</span>
-      <h2 style="font-size:clamp(2rem,7vw,3rem);margin:10px 0 22px">Una esquina de campo con más de cien años de historias</h2>
-      <p class="capital">El Resorte es la puerta de entrada al paraje Lozano, en el partido de General Las Heras. Una pulpería fundada en 1912, a menos de 100 km de la Capital y a 12 km de Las Heras, donde todavía reinan la paz y la tranquilidad del campo.</p>
-      <p>Desde 2024 la atendemos nosotros, <strong>Gustavo y Adriana</strong>. La encontramos cerrada y en ruinas, y la pusimos en valor con mucho cariño: conservamos el mostrador, las estanterías, los pisos y los techos originales, y le sumamos botellas, herramientas de campo, una vieja balanza, la máquina registradora y un sulky en el patio.</p>
-      <div class="anio">
-        <b>1912</b>
-        <span>Más de un siglo de boliche de campo. Vení a perderte en sus detalles, con la salamandra prendida en invierno y sombra en el patio en verano.</span>
-      </div>
-      <p>Acá se viene a comer rico, tomar un vermú sin apuro y escuchar alguna anécdota. Como antes.</p>
+    <div class="revelar">
+      <span class="maquina" style="color:var(--tinta-2)">Quiénes somos</span>
+      <h2>Una esquina de campo con más de cien años</h2>
+      <p class="primero">El Resorte es la puerta de entrada al paraje Lozano, en el partido de General Las Heras. Abrió en 1912, está a menos de 100 km de la Capital y a 12 km de Las Heras, y acá todavía reinan la paz y la tranquilidad.</p>
+      <p>Desde 2024 la atienden <strong>Gustavo y Adriana</strong>. Después de varios años cerrada y en ruinas, la pusieron en valor con sus propias manos: conservaron el mostrador, las estanterías, los pisos y los techos originales, y Gustavo, coleccionista y hombre de campo, le sumó botellas, herramientas, una vieja balanza, la máquina registradora y un sulky en el patio.</p>
+      <p>Se viene a comer rico, a tomar un vermú sin apuro y a escuchar <span class="subrayado">alguna anécdota<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5 C 20 2, 40 7, 60 4 S 90 3, 99 5"/></svg></span>. Como antes.</p>
+      <p class="nota-libro">La historia de El Resorte aparece en el libro “Pulperías y Tradiciones II: Descubriendo Argentina entre boliches y cafés”.</p>
     </div>
-    <div class="historia-fotos revelar">
-      <img class="f1" src="img/sol-resorte-3.jpeg" alt="Salón de la pulpería con mesas de madera, sillas de paja y objetos antiguos de campo" loading="lazy">
-      <figure class="duenos">
-        <img src="img/perfil-whatsapp.jpg" alt="Gustavo y Adriana, dueños de El Resorte" loading="lazy">
+    <div class="fotos-hist revelar">
+      <img class="grande" src="img/sol-resorte-lozano.jpeg" alt="Mostrador verde original y estanterías con botellas y objetos antiguos" loading="lazy">
+      <div class="sello1912"><span>Fundada<b>1912</b>Lozano</span></div>
+      <figure class="polaroid">
+        <span class="cinta-adh"></span>
+        <img src="img/perfil-whatsapp.jpg" alt="Gustavo y Adriana, de El Resorte" loading="lazy">
         <figcaption>Gustavo y Adriana</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- ============ LO QUE TE ESPERA ============ -->
-<section class="detalles">
+<!-- ============ UN DÍA DE CAMPO ============ -->
+<section class="dia">
   <div class="wrap">
-    <div class="titulo revelar">
-      <span class="sello">Lo que te espera</span>
-      <h2>Un día de campo de verdad</h2>
-      <p>Para dejar la rutina un rato: comida casera, un lugar tipo museo y atención de la casa.</p>
-    </div>
-    <div class="iconos revelar">
-      <div class="icono">
-        <svg viewBox="0 0 48 48"><path d="M10 30h28l-3 10H13z"/><path d="M14 30c0-6 4-12 10-12s10 6 10 12"/><path d="M24 14v4"/><path d="M20 22c1-1 2-1.5 4-1.5"/></svg>
-        <h3>Comida casera</h3>
-        <p>Platos regionales con sabor a campo y tradición.</p>
+    <span class="maquina">Lo que te espera</span>
+    <h2>Un día de campo de verdad</h2>
+    <div class="dia-grid">
+      <div class="foto-camino revelar">
+        <img src="img/sol-resorte-5.jpeg" alt="Camino de tierra en Lozano, con pastizales, álamos y una rueda de carro" loading="lazy">
+        <span>el camino a Lozano</span>
       </div>
-      <div class="icono">
-        <svg viewBox="0 0 48 48"><path d="M8 40V18l16-10 16 10v22"/><path d="M8 40h32"/><path d="M19 40V28h10v12"/><path d="M14 22h4M30 22h4"/></svg>
-        <h3>Pulpería museo</h3>
-        <p>Antigüedades, mostrador original y mil detalles.</p>
-      </div>
-      <div class="icono">
-        <svg viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="22" rx="5"/><path d="M10 22h28"/><circle cx="17" cy="27" r="1.5"/><circle cx="31" cy="27" r="1.5"/><path d="M15 32l-4 7M33 32l4 7"/><path d="M18 15h12"/></svg>
-        <h3>Llegás en tren</h3>
-        <p>Tren turístico los fines de semana, combinando en G. Catán.</p>
-      </div>
-      <div class="icono">
-        <svg viewBox="0 0 48 48"><path d="M24 40c0-10 0-14-6-20"/><path d="M24 40c0-12 2-18 8-24"/><path d="M24 40c-2-6-6-10-12-12"/><path d="M24 40c3-5 7-8 13-9"/><circle cx="18" cy="18" r="2.5"/><circle cx="32" cy="14" r="2.5"/></svg>
-        <h3>Paz de campo</h3>
-        <p>Patio, sombra, siesta bajo las plantas y silencio.</p>
+      <div class="libreta revelar">
+        <h3>Un sábado en El Resorte</h3>
+        <ol>
+          <li><b>Mañana.</b> Te subís al tren y bajás en Lozano.</li>
+          <li><b>Mediodía.</b> Picada, empanadas fritas y un vermú con soda.</li>
+          <li><b>Sobremesa.</b> Café, flan con crema y alguna historia de Gustavo.</li>
+          <li><b>Siesta.</b> A la sombra, en el patio, sin apuro.</li>
+          <li><b>Invierno.</b> La salamandra prendida, adentro.</li>
+          <li><b>Tarde.</b> Te volvés con ganas de volver.</li>
+        </ol>
+        <p class="firma">— anotado en el mostrador</p>
       </div>
     </div>
   </div>
-  <!-- pastizal pampeano -->
-  <svg class="pastizal" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
-    <g stroke="#c9962f" stroke-width="2" fill="none" stroke-linecap="round">
-      <path d="M0 70 Q10 30 4 6M14 70 Q18 40 30 18M26 70 Q26 45 18 26M60 70 Q66 34 80 12M72 70 Q70 44 58 28M120 70 Q128 30 118 8M136 70 Q140 46 152 30M200 70 Q206 36 196 14M214 70 Q220 40 236 24M280 70 Q284 30 300 10M296 70 Q290 46 278 30M360 70 Q368 40 356 18M380 70 Q384 44 398 30M450 70 Q456 30 470 8M466 70 Q462 44 448 30M530 70 Q540 36 528 12M548 70 Q552 46 566 28M620 70 Q626 30 642 10M636 70 Q630 46 618 30M700 70 Q708 38 696 14M720 70 Q724 44 738 30M790 70 Q796 30 812 10M806 70 Q800 46 786 30M870 70 Q878 36 866 12M890 70 Q894 46 908 28M960 70 Q966 30 982 8M976 70 Q970 46 958 30M1040 70 Q1048 38 1036 14M1060 70 Q1064 44 1078 30M1130 70 Q1136 30 1152 10M1146 70 Q1140 46 1128 30M1190 70 Q1196 40 1186 16"/>
-    </g>
+  <svg class="pasto" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 Q8 34 3 8M12 60 Q17 40 31 20M24 60 Q24 44 15 28M64 60 Q70 32 84 10M78 60 Q75 42 61 27M122 60 Q131 28 120 6M140 60 Q145 44 158 30M206 60 Q211 36 199 15M220 60 Q228 39 243 24M286 60 Q291 30 305 9M300 60 Q296 44 283 30M366 60 Q373 38 360 17M384 60 Q389 42 404 29M452 60 Q459 28 474 7M470 60 Q466 43 451 29M536 60 Q544 34 531 12M552 60 Q558 44 571 27M626 60 Q631 29 648 10M640 60 Q634 45 621 30M706 60 Q713 36 700 13M724 60 Q729 42 744 29M796 60 Q801 29 817 9M810 60 Q804 45 790 30M876 60 Q883 34 870 11M894 60 Q899 44 913 27M964 60 Q971 29 987 7M980 60 Q974 45 961 29M1046 60 Q1053 36 1040 13M1064 60 Q1069 42 1083 29M1134 60 Q1141 29 1157 9M1150 60 Q1144 45 1131 29M1192 60 Q1198 38 1188 15"/>
   </svg>
 </section>
 
 <!-- ============ LA CARTA ============ -->
 <section class="carta" id="carta">
   <div class="wrap">
-    <div class="titulo revelar">
-      <span class="sello">Productos y servicios</span>
-      <h2>La carta del boliche</h2>
-      <p>Comidas regionales y caseras, como en las pulperías de antes. Consultá por WhatsApp lo que hay en el día.</p>
-    </div>
-    <div class="pizarra revelar">
+    <div class="carta-papel revelar">
+      <div class="carta-cab">
+        <span class="maquina">Comidas regionales y caseras</span>
+        <h2>La Carta</h2>
+        <span class="mano">lo de siempre, hecho en casa</span>
+        <svg class="orla" viewBox="0 0 150 16" aria-hidden="true"><path d="M2 8 H58 M92 8 H148" stroke="currentColor" stroke-width="1.2"/><path d="M75 2 C70 8 70 8 75 14 C80 8 80 8 75 2Z M64 8 a3 3 0 1 0 0.1 0 M86 8 a3 3 0 1 0 0.1 0" fill="currentColor"/></svg>
+      </div>
       <div class="carta-cols">
         <div>
-          <h3>Para picar</h3>
-          <div class="plato"><span>Picada completa</span><span class="puntos"></span><small>salame · queso · aceitunas</small></div>
-          <div class="plato"><span>Empanadas fritas de carne</span><span class="puntos"></span><small>caseras</small></div>
-          <div class="plato"><span>Papas fritas</span><span class="puntos"></span><small>porción</small></div>
+          <p class="rubro">Para picar</p>
+          <div class="plato"><b>Picada completa</b><span>Salame, queso, aceitunas y pan, para compartir.</span></div>
+          <div class="plato"><b>Empanadas fritas de carne</b><span>Caseras, bien doraditas.</span></div>
 
-          <h3>Platos de la casa</h3>
-          <div class="plato"><span>Milanesa con papas fritas</span><span class="puntos"></span><small>con limón</small></div>
-          <div class="plato"><span>Ravioles caseros</span><span class="puntos"></span><small>a la boloñesa</small></div>
-          <div class="plato-desc">También con salsa fileto. Preguntá por la pasta del día.</div>
+          <p class="rubro">Platos de la casa</p>
+          <div class="plato"><b>Milanesa con papas fritas</b><span>La de siempre, con su limón.</span></div>
+          <div class="plato"><b>Ravioles caseros</b><span>Con salsa fileto o a la boloñesa.</span></div>
+
+          <p class="rubro">Postres</p>
+          <div class="plato"><b>Flan con crema</b><span>Casero, como corresponde.</span></div>
         </div>
         <div>
-          <h3>Para tomar</h3>
-          <div class="plato"><span>Vermú con soda</span><span class="puntos"></span><small>clásico</small></div>
-          <div class="plato"><span>Cerveza</span><span class="puntos"></span><small>bien fría</small></div>
-          <div class="plato"><span>Gaseosas línea Pepsi</span><span class="puntos"></span><small>varias</small></div>
-          <div class="plato"><span>Agua</span><span class="puntos"></span><small>con o sin gas</small></div>
-          <div class="plato"><span>Café</span><span class="puntos"></span><small>de sobremesa</small></div>
+          <p class="rubro">Para tomar</p>
+          <div class="plato"><b>Vermú</b><span>Con soda, como en los boliches de antes.</span></div>
+          <div class="plato"><b>Cerveza</b><span>Bien fría.</span></div>
+          <div class="plato"><b>Gaseosas línea Pepsi</b><span>Varios sabores.</span></div>
+          <div class="plato"><b>Agua</b></div>
+          <div class="plato"><b>Otras bebidas con alcohol</b><span>Preguntá qué hay en el mostrador.</span></div>
 
-          <h3>Postres</h3>
-          <div class="plato"><span>Flan casero con crema</span><span class="puntos"></span><small>de la casa</small></div>
-          <div class="plato-desc">Y algún dulce más según el día.</div>
+          <p class="rubro">De sobremesa</p>
+          <div class="plato"><b>Café</b><span>Para cerrar la comida sin apuro.</span></div>
         </div>
       </div>
-      <p class="efectivo">✦ Se aceptan solo pagos en efectivo ✦</p>
+      <div class="carta-pie">
+        <span class="efectivo">Solo efectivo</span>
+        <p>Para saber qué hay en el día o reservar mesa, escribinos por WhatsApp.</p>
+      </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ TIENDA / PEDIDOS ============ -->
-<section class="tienda" id="pedidos">
-  <div class="wrap">
-    <div class="titulo revelar">
-      <span class="sello">Pedí por WhatsApp</span>
-      <h2>Armá tu pedido</h2>
-      <p>Elegí lo que quieras, sumá cantidades y mandanos el pedido por WhatsApp. Te confirmamos enseguida.</p>
-    </div>
-    <div class="productos" id="productos"></div>
-    <p class="nota-tienda">Los precios pueden cambiar; te los confirmamos al responder. Pago solo en efectivo.</p>
   </div>
 </section>
 
 <!-- ============ GALERÍA ============ -->
 <section class="galeria" id="galeria">
   <div class="wrap">
-    <div class="titulo revelar">
-      <span class="sello">Galería</span>
+    <div class="cab-sec revelar">
+      <span class="maquina">Galería</span>
       <h2>Pasá y mirá</h2>
-      <p>Un boliche para recorrer despacito, plato por plato y rincón por rincón.</p>
+      <p>Un boliche para recorrer despacito, rincón por rincón y plato por plato.</p>
     </div>
     <div class="grilla">
-      <button data-src="img/sol-resorte-lozano.jpeg"><img src="img/sol-resorte-lozano.jpeg" alt="Mostrador y estanterías antiguas de la pulpería" loading="lazy"></button>
-      <button data-src="img/sol-picada-completa-al-aire-libre-2.jpeg"><img src="img/sol-picada-completa-al-aire-libre-2.jpeg" alt="Picada con empanadas y cerveza en el patio" loading="lazy"></button>
-      <button data-src="img/sol-resorte-4.png"><img src="img/sol-resorte-4.png" alt="Pava antigua y mates de campo" loading="lazy"></button>
+      <button data-src="img/sol-picada-completa-al-aire-libre-2.jpeg"><img src="img/sol-picada-completa-al-aire-libre-2.jpeg" alt="Picada, empanadas y cerveza en el patio" loading="lazy"></button>
       <button data-src="img/sol-resorte-2.jpeg"><img src="img/sol-resorte-2.jpeg" alt="Salón con mesas, sillas de paja y piso de ladrillo" loading="lazy"></button>
       <button data-src="img/sol-la-mejor-milanesa-con-papas.jpeg"><img src="img/sol-la-mejor-milanesa-con-papas.jpeg" alt="Milanesa con papas fritas y limón" loading="lazy"></button>
-      <button data-src="img/sol-pastas-caseras.jpeg"><img src="img/sol-pastas-caseras.jpeg" alt="Ravioles caseros a la boloñesa" loading="lazy"></button>
+      <button data-src="img/sol-resorte-4.png"><img src="img/sol-resorte-4.png" alt="Pava antigua y mates de campo" loading="lazy"></button>
+      <button data-src="img/sol-resorte-3.jpeg"><img src="img/sol-resorte-3.jpeg" alt="Salón principal con objetos de campo en las paredes" loading="lazy"></button>
+      <button data-src="img/sol-pastas-caseras.jpeg"><img src="img/sol-pastas-caseras.jpeg" alt="Ravioles caseros con salsa" loading="lazy"></button>
       <button data-src="img/sol-picada-completa-al-aire-libre.jpeg"><img src="img/sol-picada-completa-al-aire-libre.jpeg" alt="Picada, empanadas fritas y vermú al aire libre" loading="lazy"></button>
-      <button data-src="img/sol-resorte-3.jpeg"><img src="img/sol-resorte-3.jpeg" alt="Salón principal con objetos de campo colgados" loading="lazy"></button>
     </div>
   </div>
 </section>
@@ -480,25 +369,30 @@ footer .credito{font-size:.72rem;opacity:.6;margin-top:18px}
 <!-- ============ OPINIONES ============ -->
 <section class="opiniones">
   <div class="wrap">
-    <div class="titulo revelar">
-      <span class="sello">Lo que dicen en Google</span>
+    <div class="cab-sec revelar">
+      <span class="maquina">Lo que dicen en Google</span>
       <h2>Para ir y volver</h2>
     </div>
     <div class="resenas revelar">
       <div class="resena">
         <span class="estrellas">★★★★★</span>
-        <p>“Una pulpería con mayúsculas, la salamandra prendida y el lugar nos dio un momento de calidez.”</p>
-        <cite>Hernán · Reseña en Google</cite>
+        <p>“Adriana y Gustavo nos brindaron una excelente atención, una pulpería con mayúsculas, la salamandra prendida y el lugar nos dio un momento de calidez.”</p>
+        <cite>Hernán R.</cite>
+      </div>
+      <div class="resena">
+        <span class="estrellas">★★★★★</span>
+        <p>“Es el lugar ideal para dejar la rutina. Paz absoluta, podés dormir la siesta abajo de las plantas. El lugar te transporta al pasado.”</p>
+        <cite>Daniel</cite>
       </div>
       <div class="resena">
         <span class="estrellas">★★★★★</span>
         <p>“Excelentes los ravioles a la boloñesa, 100 % caseros. El lugar es tipo museo.”</p>
-        <cite>Marcelo · Reseña en Google</cite>
+        <cite>Marcelo D.</cite>
       </div>
       <div class="resena">
         <span class="estrellas">★★★★★</span>
-        <p>“Se come rico, te atienden re bien y disfrutás de la paz del campo. Me encantó y espero volver.”</p>
-        <cite>Agustina · Reseña en Google</cite>
+        <p>“Súper recomendable, se come rico, te atienden re bien y disfrutás de la paz del campo. Me encantó y espero volver.”</p>
+        <cite>Agustina V.</cite>
       </div>
     </div>
     <p class="puntaje"><b>4,6</b> <span class="estrellas">★★★★★</span> · 42 opiniones en Google Maps</p>
@@ -508,29 +402,31 @@ footer .credito{font-size:.72rem;opacity:.6;margin-top:18px}
 <!-- ============ CÓMO LLEGAR ============ -->
 <section class="llegar" id="llegar">
   <div class="wrap">
-    <div class="titulo revelar">
-      <span class="sello">Localidad</span>
+    <div class="cab-sec revelar">
+      <span class="maquina">La localidad</span>
       <h2>Lozano, General Las Heras</h2>
-      <p>Un paraje chiquito y tranquilo, a menos de 100 km de la Ciudad. Ideal para pasar el día.</p>
+      <p>Un paraje chiquito y tranquilo, a menos de 100 km de la Ciudad. Cerca de Las Heras, General Rodríguez y Marcos Paz.</p>
     </div>
     <div class="llegar-grid revelar">
-      <div class="tarjeta">
-        <h3><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><circle cx="9" cy="13" r=".8"/><circle cx="15" cy="13" r=".8"/><path d="M8 16l-2 4M16 16l2 4"/></svg>En tren</h3>
-        <p>Con el tren turístico activo, los sábados y domingos podés llegar combinando el ramal <strong>Belgrano Sur</strong> en la estación González Catán.</p>
+      <div class="boleto">
+        <span class="maquina">Ida y vuelta</span>
+        <h3>En tren</h3>
+        <p>Los sábados y domingos, con el tren turístico activo, llegás combinando el ramal Belgrano Sur en la estación González Catán.</p>
         <ul>
-          <li>🌅 Un servicio de ida a la mañana</li>
-          <li>🌇 Uno de vuelta a la tarde</li>
-          <li>🍽️ Tiempo de sobra para almorzar tranquilo</li>
+          <li>Un servicio de ida a la mañana</li>
+          <li>Uno de vuelta a la tarde</li>
+          <li>Tiempo de sobra para almorzar tranquilo</li>
         </ul>
       </div>
-      <div class="tarjeta">
-        <h3><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>En auto</h3>
-        <p>Estamos en la entrada del paraje Lozano, a 12 km de la ciudad de General Las Heras. Cerca también de General Rodríguez y Marcos Paz.</p>
+      <div class="boleto">
+        <span class="maquina">Por tierra</span>
+        <h3>En auto</h3>
+        <p>Estamos en la entrada del paraje Lozano, a 12 km de la ciudad de General Las Heras.</p>
         <ul>
-          <li>📍 Lozano, Gral. Las Heras, Prov. de Buenos Aires</li>
-          <li>🕰️ Días y horarios: consultanos por WhatsApp</li>
+          <li>Lozano, Gral. Las Heras, Provincia de Buenos Aires</li>
+          <li>Días y horarios: consultanos por WhatsApp</li>
         </ul>
-        <div class="botones" style="margin-top:16px">
+        <div class="botones" style="margin-top:14px;color:var(--verde)">
           <a class="btn btn-linea" href="https://maps.google.com/?cid=6406815223141768543&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Abrir en Google Maps</a>
         </div>
       </div>
@@ -544,19 +440,17 @@ footer .credito{font-size:.72rem;opacity:.6;margin-top:18px}
 <!-- ============ CONTACTO ============ -->
 <section class="contacto" id="contacto">
   <div class="wrap">
-    <div class="titulo revelar">
-      <span class="sello">Contacto</span>
-      <h2>¿Venís a visitarnos?</h2>
-      <p>Escribinos para reservar, consultar qué hay en el día o armar tu visita al campo.</p>
-    </div>
+    <span class="maquina">Contacto</span>
+    <h2>¿Venís a visitarnos?</h2>
+    <p>Escribinos para reservar, saber qué hay en el día o armar tu escapada al campo.</p>
     <a class="btn btn-wa grande" href="https://wa.me/5492227629447?text=%C2%A1Hola%20Gustavo%20y%20Adriana!%20Quiero%20consultar%20por%20El%20Resorte" target="_blank" rel="noopener">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
       Escribinos por WhatsApp
     </a>
-    <div class="contacto-datos">
-      <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><strong>Dirección:</strong> Lozano, Gral. Las Heras, Provincia de Buenos Aires</span></div>
-      <div><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><strong>WhatsApp:</strong> +54 9 2227 62-9447</span></div>
-      <div><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span><strong>Pago:</strong> solo efectivo</span></div>
+    <div class="datos">
+      <div><span>Dónde</span><span>Lozano, Gral. Las Heras, Provincia de Buenos Aires</span></div>
+      <div><span>WhatsApp</span><span>+54 9 2227 62-9447</span></div>
+      <div><span>Pago</span><span>Solo efectivo</span></div>
     </div>
   </div>
 </section>
@@ -564,160 +458,34 @@ footer .credito{font-size:.72rem;opacity:.6;margin-top:18px}
 <footer>
   <div class="wrap">
     <a href="#inicio" class="marca">
-      <span class="marca-emblema">R</span>
-      <span style="text-align:left"><b>El Resorte</b><small>Pulpería · 1912</small></span>
+      <img src="img/sol-resorte-4.png" alt="">
+      <span style="text-align:left"><span class="chapa">EL RESORTE</span><small>Pulpería · Lozano · 1912</small></span>
     </a>
     <p>Comidas regionales y caseras · Lozano, General Las Heras, Buenos Aires</p>
     <p class="credito">Página de muestra · Diseño: Sol</p>
   </div>
 </footer>
 
-<!-- Barra fija -->
 <div class="barra">
-  <a class="btn btn-wa" href="https://wa.me/5492227629447" target="_blank" rel="noopener">WhatsApp</a>
-  <button class="btn btn-carrito" onclick="abrirCarrito()">Mi pedido · <span data-contador>0</span></button>
+  <a class="btn btn-wa" href="https://wa.me/5492227629447" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
 </div>
 
-<!-- Carrito -->
-<div class="velo" id="velo" onclick="cerrarCarrito()"></div>
-<aside class="panel" id="panel" aria-label="Tu pedido">
-  <div class="panel-cab">
-    <h3>Tu pedido</h3>
-    <button onclick="cerrarCarrito()" aria-label="Cerrar">×</button>
-  </div>
-  <div class="panel-items" id="items"></div>
-  <div class="panel-pie">
-    <div class="total"><span>Total estimado</span><b id="total">$0</b></div>
-    <p class="aviso" id="aviso">Pago solo en efectivo.</p>
-    <input id="nombre" type="text" placeholder="Tu nombre" autocomplete="name">
-    <textarea id="nota" placeholder="¿Algún comentario? (día de visita, cantidad de personas…)"></textarea>
-    <button class="btn btn-wa" onclick="enviarPedido()">Hacer pedido por WhatsApp</button>
-  </div>
-</aside>
-
-<div class="lightbox" id="lightbox" onclick="this.classList.remove('abierto')">
+<div class="lightbox" id="lightbox">
   <button aria-label="Cerrar">×</button>
   <img id="lightbox-img" src="" alt="">
 </div>
-<div class="toast" id="toast"></div>
 
 <script>
-const productos = [
-  {id:"ravioles", nombre:"Ravioles", precio:16000, cat:"General", desc:"Ravioles a la boloñesa, caseros.", img:"img/sol-pastas-caseras.jpeg"},
-  {id:"milanesa", nombre:"Milanesa con fritas", precio:null, cat:"General", desc:"La clásica milanesa con papas fritas y limón.", img:"img/sol-la-mejor-milanesa-con-papas.jpeg"},
-  {id:"empanadas", nombre:"Empanadas", precio:null, cat:"General", desc:"Empanadas fritas de carne, caseras.", img:"img/sol-picada-completa-al-aire-libre.jpeg"},
-  {id:"picadas", nombre:"Picadas", precio:25000, cat:"General", desc:"Salame, queso, aceitunas y pan para compartir.", img:"img/sol-picada-completa-al-aire-libre-2.jpeg"}
-];
-const fmt = n => "$" + n.toLocaleString("es-AR");
-const carrito = {};
-const sel = {};
-
-function pintarProductos(){
-  const cont = document.getElementById("productos");
-  cont.innerHTML = productos.map(p => {
-    sel[p.id] = 1;
-    return `
-    <article class="prod revelar">
-      <img src="${p.img}" alt="${p.nombre}" loading="lazy">
-      <div class="prod-cuerpo">
-        <span class="cat">${p.cat}</span>
-        <h3>${p.nombre}</h3>
-        <p>${p.desc}</p>
-        <div class="precio ${p.precio ? "" : "consultar"}">${p.precio ? fmt(p.precio) : "Consultar precio"}</div>
-        <div class="cant">
-          <button aria-label="Menos" onclick="cambiarSel('${p.id}',-1)">−</button>
-          <output id="sel-${p.id}">1</output>
-          <button aria-label="Más" onclick="cambiarSel('${p.id}',1)">+</button>
-          <button class="agregar" onclick="agregar('${p.id}')">Agregar</button>
-        </div>
-      </div>
-    </article>`;
-  }).join("");
-}
-function cambiarSel(id,d){
-  sel[id] = Math.max(1, Math.min(50, sel[id] + d));
-  document.getElementById("sel-"+id).textContent = sel[id];
-}
-function agregar(id){
-  carrito[id] = (carrito[id] || 0) + sel[id];
-  const p = productos.find(x => x.id === id);
-  toast(`${sel[id]} × ${p.nombre} al pedido`);
-  sel[id] = 1; document.getElementById("sel-"+id).textContent = 1;
-  actualizar();
-}
-function cambiarCarrito(id,d){
-  carrito[id] = (carrito[id] || 0) + d;
-  if(carrito[id] <= 0) delete carrito[id];
-  actualizar();
-}
-function actualizar(){
-  const ids = Object.keys(carrito);
-  const cant = ids.reduce((a,id) => a + carrito[id], 0);
-  document.querySelectorAll("[data-contador]").forEach(e => e.textContent = cant);
-  const items = document.getElementById("items");
-  if(!ids.length){
-    items.innerHTML = '<p class="vacio">Todavía no elegiste nada.<br>Sumá algo rico de la carta 🍽️</p>';
-  } else {
-    items.innerHTML = ids.map(id => {
-      const p = productos.find(x => x.id === id);
-      return `<div class="item">
-        <img src="${p.img}" alt="">
-        <div class="item-info"><b>${p.nombre}</b><small>${p.precio ? fmt(p.precio * carrito[id]) : "Consultar precio"}</small></div>
-        <div class="cant">
-          <button aria-label="Menos" onclick="cambiarCarrito('${id}',-1)">−</button>
-          <output>${carrito[id]}</output>
-          <button aria-label="Más" onclick="cambiarCarrito('${id}',1)">+</button>
-        </div>
-      </div>`;
-    }).join("");
-  }
-  const total = ids.reduce((a,id) => { const p = productos.find(x => x.id === id); return a + (p.precio ? p.precio * carrito[id] : 0); }, 0);
-  const hayConsulta = ids.some(id => !productos.find(x => x.id === id).precio);
-  document.getElementById("total").textContent = fmt(total) + (hayConsulta ? " + a consultar" : "");
-  document.getElementById("aviso").textContent = hayConsulta
-    ? "Algunos platos tienen precio a consultar; te lo confirmamos por WhatsApp. Pago solo en efectivo."
-    : "Pago solo en efectivo.";
-}
-function enviarPedido(){
-  const ids = Object.keys(carrito);
-  if(!ids.length){ toast("Agregá algo al pedido primero"); return; }
-  let txt = "¡Hola Gustavo y Adriana! Quiero hacer este pedido en El Resorte:\n\n";
-  let total = 0, consulta = false;
-  ids.forEach(id => {
-    const p = productos.find(x => x.id === id);
-    if(p.precio){ total += p.precio * carrito[id]; txt += `• ${carrito[id]} × ${p.nombre} — ${fmt(p.precio * carrito[id])}\n`; }
-    else { consulta = true; txt += `• ${carrito[id]} × ${p.nombre} — (consultar precio)\n`; }
-  });
-  txt += `\nTotal estimado: ${fmt(total)}${consulta ? " + lo que haya que consultar" : ""}\n`;
-  const nombre = document.getElementById("nombre").value.trim();
-  const nota = document.getElementById("nota").value.trim();
-  if(nombre) txt += `\nNombre: ${nombre}`;
-  if(nota) txt += `\nComentario: ${nota}`;
-  txt += "\n\n¡Gracias!";
-  window.open("https://wa.me/5492227629447?text=" + encodeURIComponent(txt), "_blank");
-}
-function abrirCarrito(){ document.getElementById("panel").classList.add("abierto"); document.getElementById("velo").classList.add("abierto"); }
-function cerrarCarrito(){ document.getElementById("panel").classList.remove("abierto"); document.getElementById("velo").classList.remove("abierto"); }
-let tt;
-function toast(m){ const t = document.getElementById("toast"); t.textContent = m; t.classList.add("ver"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("ver"), 1800); }
-
-// Galería
+const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lightbox-img");
 document.querySelectorAll(".grilla button").forEach(b => b.addEventListener("click", () => {
-  const img = document.getElementById("lightbox-img");
-  img.src = b.dataset.src; img.alt = b.querySelector("img").alt;
-  document.getElementById("lightbox").classList.add("abierto");
+  lbImg.src = b.dataset.src; lbImg.alt = b.querySelector("img").alt; lb.classList.add("abierto");
 }));
-document.addEventListener("keydown", e => { if(e.key === "Escape"){ cerrarCarrito(); document.getElementById("lightbox").classList.remove("abierto"); } });
+lb.addEventListener("click", () => lb.classList.remove("abierto"));
+document.addEventListener("keydown", e => { if(e.key === "Escape") lb.classList.remove("abierto"); });
 
-// Header sólido al scrollear
-const cab = document.getElementById("cabecera");
-const onScroll = () => cab.classList.toggle("solid", window.scrollY > 40);
-window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
-
-pintarProductos(); actualizar();
-
-// Aparición suave
-const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); } }), {threshold:.12});
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+}), {threshold:.12});
 document.querySelectorAll(".revelar").forEach(el => io.observe(el));
 </script>
 </body>
